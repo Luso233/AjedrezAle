@@ -1,0 +1,172 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scenes/menu/MainMenu.gd" id="1_main_menu"]
+
+[node name="MainMenu" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_main_menu")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.968627, 0.937255, 0.917647, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 28
+theme_override_constants/margin_top = 36
+theme_override_constants/margin_right = 28
+theme_override_constants/margin_bottom = 44
+
+[node name="RootStack" type="VBoxContainer" parent="SafeMargin"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="TopUtilityBar" type="HBoxContainer" parent="SafeMargin/RootStack"]
+layout_mode = 2
+alignment = 2
+
+[node name="MuteButton" type="Button" parent="SafeMargin/RootStack/TopUtilityBar"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(52, 42)
+layout_mode = 2
+tooltip_text = "Silenciar o activar sonido"
+theme_override_font_sizes/font_size = 20
+text = "🔊"
+
+[node name="CenterWrap" type="CenterContainer" parent="SafeMargin/RootStack"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ContentColumn" type="VBoxContainer" parent="SafeMargin/RootStack/CenterWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(440, 0)
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="HeroBox" type="VBoxContainer" parent="SafeMargin/RootStack/CenterWrap/ContentColumn"]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="EmblemLabel" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/HeroBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.768627, 0.529412, 0.529412, 1)
+theme_override_font_sizes/font_size = 30
+text = "🐾   ♥   🐈‍⬛"
+horizontal_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/HeroBox"]
+unique_name_in_owner = true
+layout_mode = 2
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.231373, 0.168627, 0.188235, 1)
+theme_override_font_sizes/font_size = 36
+text = "ARYA ♥ MORGANA"
+horizontal_alignment = 1
+
+[node name="SubtitleLabel" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/HeroBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.494118, 0.396078, 0.415686, 1)
+theme_override_font_sizes/font_size = 18
+text = "Un espacio para jugar con mi amorcito"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="OnlineCard" type="PanelContainer" parent="SafeMargin/RootStack/CenterWrap/ContentColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="OnlineBox" type="VBoxContainer" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="OnlineHeader" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.494118, 0.396078, 0.415686, 1)
+theme_override_font_sizes/font_size = 16
+text = "JUGAR EN LÍNEA"
+horizontal_alignment = 1
+
+[node name="CreateButton" type="Button" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 56)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Crear Partida Online"
+
+[node name="CreateHint" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.572549, 0.466667, 0.486275, 1)
+theme_override_font_sizes/font_size = 14
+text = "Serás Blancas · Arya 🐾"
+horizontal_alignment = 1
+
+[node name="DividerLabel" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.713726, 0.6, 0.619608, 1)
+theme_override_font_sizes/font_size = 14
+text = "— o únete con un código —"
+horizontal_alignment = 1
+
+[node name="JoinRow" type="HBoxContainer" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox"]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="CodeInput" type="LineEdit" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_font_sizes/font_size = 24
+placeholder_text = "XXXX"
+alignment = 1
+max_length = 4
+context_menu_enabled = true
+
+[node name="JoinButton" type="Button" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox/JoinRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(140, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Unirse"
+
+[node name="JoinHint" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn/OnlineCard/OnlineBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.572549, 0.466667, 0.486275, 1)
+theme_override_font_sizes/font_size = 14
+text = "Serás Negras · Morgana 🐈‍⬛"
+horizontal_alignment = 1
+
+[node name="LocalButton" type="Button" parent="SafeMargin/RootStack/CenterWrap/ContentColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 54)
+layout_mode = 2
+theme_override_font_sizes/font_size = 19
+text = "Jugar Local (2 Jugadores)"
+
+[node name="FeedbackLabel" type="Label" parent="SafeMargin/RootStack/CenterWrap/ContentColumn"]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(0, 44)
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 1
+autowrap_mode = 3

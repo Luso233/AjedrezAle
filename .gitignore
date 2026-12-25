@@ -1,0 +1,10 @@
+# Godot 4 cache & local build/signing secrets
+.godot/
+ajedrez-ale/.godot/
+ajedrez-ale/android/
+ajedrez-ale/export_presets.cfg
+*.keystore
+*.jks
+*.idsig
+*.tmp
+temp_*.py

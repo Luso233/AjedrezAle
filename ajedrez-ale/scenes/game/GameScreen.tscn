@@ -1,0 +1,230 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://scenes/game/GameScreen.gd" id="1_game_screen"]
+[ext_resource type="Script" path="res://scripts/board/ChessBoard.gd" id="2_chess_board"]
+
+[node name="GameScreen" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_game_screen")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.968627, 0.937255, 0.917647, 1)
+
+[node name="SafeMargin" type="MarginContainer" parent="."]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 28
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 28
+
+[node name="MainColumn" type="VBoxContainer" parent="SafeMargin"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="HeaderBox" type="VBoxContainer" parent="SafeMargin/MainColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="TopNavRow" type="HBoxContainer" parent="SafeMargin/MainColumn/HeaderBox"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="MenuButton" type="Button" parent="SafeMargin/MainColumn/HeaderBox/TopNavRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(96, 38)
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "← Menú"
+
+[node name="TitleLabel" type="Label" parent="SafeMargin/MainColumn/HeaderBox/TopNavRow"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+mouse_filter = 0
+theme_override_colors/font_color = Color(0.494118, 0.396078, 0.415686, 1)
+theme_override_font_sizes/font_size = 18
+text = "ARYA  ♥  MORGANA"
+horizontal_alignment = 1
+
+[node name="RightNavWrap" type="HBoxContainer" parent="SafeMargin/MainColumn/HeaderBox/TopNavRow"]
+custom_minimum_size = Vector2(96, 0)
+layout_mode = 2
+alignment = 2
+
+[node name="MuteButton" type="Button" parent="SafeMargin/MainColumn/HeaderBox/TopNavRow/RightNavWrap"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(46, 38)
+layout_mode = 2
+tooltip_text = "Silenciar o activar sonido"
+theme_override_font_sizes/font_size = 18
+text = "🔊"
+
+[node name="RoomBarWrap" type="CenterContainer" parent="SafeMargin/MainColumn/HeaderBox"]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+
+[node name="RoomBar" type="PanelContainer" parent="SafeMargin/MainColumn/HeaderBox/RoomBarWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="RoomBarRow" type="HBoxContainer" parent="SafeMargin/MainColumn/HeaderBox/RoomBarWrap/RoomBar"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="RoomInfoLabel" type="Label" parent="SafeMargin/MainColumn/HeaderBox/RoomBarWrap/RoomBar/RoomBarRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.231373, 0.168627, 0.188235, 1)
+theme_override_font_sizes/font_size = 16
+text = "Código: XXXX · Esperando a Morgana..."
+
+[node name="CopyCodeButton" type="Button" parent="SafeMargin/MainColumn/HeaderBox/RoomBarWrap/RoomBar/RoomBarRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(86, 34)
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Copiar"
+
+[node name="TurnCardWrap" type="CenterContainer" parent="SafeMargin/MainColumn/HeaderBox"]
+layout_mode = 2
+
+[node name="TurnCard" type="PanelContainer" parent="SafeMargin/MainColumn/HeaderBox/TurnCardWrap"]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="TurnRow" type="HBoxContainer" parent="SafeMargin/MainColumn/HeaderBox/TurnCardWrap/TurnCard"]
+layout_mode = 2
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="TurnDot" type="Panel" parent="SafeMargin/MainColumn/HeaderBox/TurnCardWrap/TurnCard/TurnRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(20, 20)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="TurnLabel" type="Label" parent="SafeMargin/MainColumn/HeaderBox/TurnCardWrap/TurnCard/TurnRow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Turno de Arya 🐾"
+
+[node name="StatusBanner" type="Label" parent="SafeMargin/MainColumn/HeaderBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 28)
+layout_mode = 2
+theme_override_colors/font_color = Color(0.494118, 0.396078, 0.415686, 1)
+theme_override_font_sizes/font_size = 17
+text = "Toca una pieza para ver sus movimientos"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="BoardCenter" type="CenterContainer" parent="SafeMargin/MainColumn"]
+layout_mode = 2
+
+[node name="BoardCluster" type="VBoxContainer" parent="SafeMargin/MainColumn/BoardCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="TopPlayerStrip" type="HBoxContainer" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster"]
+layout_mode = 2
+
+[node name="TopPlayerName" type="Label" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster/TopPlayerStrip"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.231373, 0.168627, 0.188235, 1)
+theme_override_font_sizes/font_size = 18
+text = "Morgana 🐈‍⬛  (Negras)"
+
+[node name="TopCapturedLabel" type="Label" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster/TopPlayerStrip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.494118, 0.396078, 0.415686, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="BoardFrame" type="PanelContainer" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(640, 640)
+layout_mode = 2
+
+[node name="ChessBoard" type="Control" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster/BoardFrame"]
+unique_name_in_owner = true
+layout_mode = 2
+script = ExtResource("2_chess_board")
+
+[node name="BottomPlayerStrip" type="HBoxContainer" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster"]
+layout_mode = 2
+
+[node name="BottomPlayerName" type="Label" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster/BottomPlayerStrip"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.231373, 0.168627, 0.188235, 1)
+theme_override_font_sizes/font_size = 18
+text = "Arya 🐾  (Blancas)"
+
+[node name="BottomCapturedLabel" type="Label" parent="SafeMargin/MainColumn/BoardCenter/BoardCluster/BottomPlayerStrip"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.494118, 0.396078, 0.415686, 1)
+theme_override_font_sizes/font_size = 16
+horizontal_alignment = 2
+
+[node name="FooterControls" type="VBoxContainer" parent="SafeMargin/MainColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="ButtonRow" type="HBoxContainer" parent="SafeMargin/MainColumn/FooterControls"]
+layout_mode = 2
+theme_override_constants/separation = 14
+alignment = 1
+
+[node name="FlipButton" type="Button" parent="SafeMargin/MainColumn/FooterControls/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Voltear tablero"
+
+[node name="ResetButton" type="Button" parent="SafeMargin/MainColumn/FooterControls/ButtonRow"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(180, 50)
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Nueva partida"
+
+[node name="ModeLabel" type="Label" parent="SafeMargin/MainColumn/FooterControls"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.572549, 0.466667, 0.486275, 1)
+theme_override_font_sizes/font_size = 15
+text = "Modo Local · 2 Jugadores"
+horizontal_alignment = 1
